@@ -76,6 +76,9 @@
   flex-direction: column;
   gap: 20px;
 }
+.campo {
+  display: grid;
+}
 
 @media (max-width: 760px) {
   .hasiera {
