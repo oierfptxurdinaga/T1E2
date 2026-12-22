@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost:3306
--- Tiempo de generación: 17-12-2026 a las 07:23:41
+-- Tiempo de generación: 22-12-2026 a las 07:14:19
 -- Versión del servidor: 5.7.24
 -- Versión de PHP: 8.5.12
 
@@ -24,6 +24,27 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `adopzioa`
+--
+
+CREATE TABLE `adopzioa` (
+  `adopzio_ID` int(11) NOT NULL,
+  `data` date NOT NULL,
+  `bezeroNAN` varchar(9) COLLATE utf8mb4_spanish_ci NOT NULL,
+  `animaliID` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `adopzioa`
+--
+
+INSERT INTO `adopzioa` (`adopzio_ID`, `data`, `bezeroNAN`, `animaliID`) VALUES
+(1, '2026-10-15', '76935190J', 2),
+(2, '2026-10-18', '78549167G', 6);
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `albaitaria`
 --
 
@@ -32,6 +53,14 @@ CREATE TABLE `albaitaria` (
   `klinika` varchar(100) COLLATE utf8mb4_spanish_ci NOT NULL,
   `lisentzia` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `albaitaria`
+--
+
+INSERT INTO `albaitaria` (`nan`, `klinika`, `lisentzia`) VALUES
+('76935190J', 'Bilbo albaitari klinika', 12345),
+('78549167G', 'Animalien Osasun Zentroa', 23456);
 
 -- --------------------------------------------------------
 
@@ -49,6 +78,18 @@ CREATE TABLE `animalia` (
   `zauri_mota` varchar(50) COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
+--
+-- Volcado de datos para la tabla `animalia`
+--
+
+INSERT INTO `animalia` (`animaliID`, `izena`, `jaiotze_data`, `pisua`, `txertatuta`, `adoptatuta`, `zauri_mota`) VALUES
+(1, 'Lur', '2023-05-03', 19.00, 1, 1, 'Belarriko infekzioa'),
+(2, 'Beltza', '2022-11-23', 25.00, 1, 2, 'Hanka hautsia'),
+(3, 'Kini', '2025-06-21', 8.00, 1, 1, 'alergia'),
+(4, 'Thor', '2026-12-01', 3.00, 2, 2, 'Zauririk gabe'),
+(5, 'Lagun', '2019-10-16', 4.00, 1, 1, 'pulgak'),
+(6, 'Zuri', '2021-08-17', 7.00, 1, 2, 'gingivitis');
+
 -- --------------------------------------------------------
 
 --
@@ -57,9 +98,19 @@ CREATE TABLE `animalia` (
 
 CREATE TABLE `bezeroa` (
   `nan` varchar(9) COLLATE utf8mb4_spanish_ci NOT NULL,
-  `kontaktua` varchar(34) COLLATE utf8mb4_spanish_ci NOT NULL,
-  `premium` char(1) COLLATE utf8mb4_spanish_ci NOT NULL
+  `premium` char(1) COLLATE utf8mb4_spanish_ci NOT NULL,
+  `kontua` varchar(34) COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `bezeroa`
+--
+
+INSERT INTO `bezeroa` (`nan`, `premium`, `kontua`) VALUES
+('63409178Z', 'E', 'ES7620770024003102575766'),
+('76935190J', 'B', 'ES1200491500051234567892'),
+('78549167G', 'E', 'ES9801822370410012345678'),
+('91740724L', 'B', 'ES4521000813610123456789');
 
 -- --------------------------------------------------------
 
@@ -86,6 +137,14 @@ CREATE TABLE `katua` (
   `albaitariNAN` varchar(9) COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
+--
+-- Volcado de datos para la tabla `katua`
+--
+
+INSERT INTO `katua` (`animaliID`, `arraza`, `albaitariNAN`) VALUES
+(5, 'Devon rex', '76935190J'),
+(6, 'Maine Coon', '78549167G');
+
 -- --------------------------------------------------------
 
 --
@@ -97,6 +156,16 @@ CREATE TABLE `pertsona` (
   `izena` varchar(50) COLLATE utf8mb4_spanish_ci NOT NULL,
   `abizena` varchar(80) COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `pertsona`
+--
+
+INSERT INTO `pertsona` (`nan`, `izena`, `abizena`) VALUES
+('63409178Z', 'Elene', 'Sustatxa'),
+('76935190J', 'Alaine', 'Garmendia'),
+('78549167G', 'Ibai', 'Cobelo'),
+('91740724L', 'Aitor', 'Getino');
 
 -- --------------------------------------------------------
 
@@ -121,6 +190,16 @@ CREATE TABLE `txakurra` (
   `arraza` varchar(60) COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
+--
+-- Volcado de datos para la tabla `txakurra`
+--
+
+INSERT INTO `txakurra` (`animaliID`, `arraza`) VALUES
+(1, 'Beagle'),
+(2, 'Golden Retriever'),
+(3, 'Jack Russell Terrier'),
+(4, 'Pastor Aleman');
+
 -- --------------------------------------------------------
 
 --
@@ -133,8 +212,28 @@ CREATE TABLE `zauria` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
+-- Volcado de datos para la tabla `zauria`
+--
+
+INSERT INTO `zauria` (`Zauri_mota`, `Zauri_Larritasun`) VALUES
+('Alergia', 'LARRIA'),
+('Belarriko infekzioa', 'ERTAINA'),
+('Gingivitis', 'ERTAINA'),
+('Hanka hautsia', 'LARRIA'),
+('Pulgak', 'ARINA'),
+('Zauririk gabe', 'ARINA');
+
+--
 -- Índices para tablas volcadas
 --
+
+--
+-- Indices de la tabla `adopzioa`
+--
+ALTER TABLE `adopzioa`
+  ADD PRIMARY KEY (`adopzio_ID`),
+  ADD KEY `bezeroNAN` (`bezeroNAN`),
+  ADD KEY `animaliID` (`animaliID`);
 
 --
 -- Indices de la tabla `albaitaria`
@@ -197,6 +296,13 @@ ALTER TABLE `zauria`
 --
 -- Restricciones para tablas volcadas
 --
+
+--
+-- Filtros para la tabla `adopzioa`
+--
+ALTER TABLE `adopzioa`
+  ADD CONSTRAINT `adopzioa_ibfk_1` FOREIGN KEY (`bezeroNAN`) REFERENCES `bezeroa` (`nan`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `adopzioa_ibfk_2` FOREIGN KEY (`animaliID`) REFERENCES `animalia` (`animaliID`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Filtros para la tabla `albaitaria`
