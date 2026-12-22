@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+    <Erabiltzaileak>
+        <Erabiltzailea id="1">
+        <ErabiltzaileIzena>Leire</ErabiltzaileIzena>
+        <HelbideElektronikoa>leire@gmail.com</HelbideElektronikoa>
+        <Pasahitza>123abc</Pasahitza>
+        <Rola>Admin</Rola>
+        </Erabiltzailea>
+
+        <Erabiltzailea id="2">
+        <ErabiltzaileIzena>Andoni</ErabiltzaileIzena>
+        <HelbideElektronikoa>andoni@gmail.com</HelbideElektronikoa>
+        <Pasahitza>123abc</Pasahitza>
+        <Rola>Albaitaria</Rola>
+        </Erabiltzailea>
+
+        <Erabiltzailea id="3">
+        <ErabiltzaileIzena>Iñigo</ErabiltzaileIzena>
+        <HelbideElektronikoa>iñigo@gmail.com</HelbideElektronikoa>
+        <Pasahitza>123</Pasahitza>
+        <Rola>Erabiltzailea</Rola>
+        </Erabiltzailea>
+    </Erabiltzaileak>
